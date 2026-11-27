@@ -3,3 +3,4 @@ local/
 dist/
 firebase-service-account*
 firebase-config*
+node_modules/*
