@@ -57,7 +57,7 @@ function HomePage() {
       <p className="homePageText">
         Application to track credit card applications and rewards
       </p>
-      <Link to="about" className="btn btn-primary btn-lg">
+      <Link to="/about" className="btn btn-primary btn-lg">
         Learn more
       </Link>
     </div>

@@ -1,5 +1,6 @@
 import { Route, Switch } from "react-router-dom";
 import HomePage from "./home/HomePage";
+import AboutPage from "./home/AboutPage";
 import CardHoldersPage from "./cardholders/CardHoldersPage";
 import Header from "./header/Header";
 import PageNotFound from "./PageNotFound";
@@ -39,6 +40,7 @@ function App() {
       <main className="container-fluid">
         <Switch>
           <Route exact path="/" component={HomePage} />
+          <Route path="/about" component={AboutPage} />
           <Route path="/card-holders" component={CardHoldersPage} />
           <Route path="/cards" component={CardsPage} />
           <Route path="/card/:id" component={CardDetailsPage} />
