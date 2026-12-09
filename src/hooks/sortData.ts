@@ -35,6 +35,11 @@ const getSortValue = (item: Card | LoyaltyData, sortConfig: SortConfig) => {
     } else if (item.status === "open") {
       return parseInt(item[CARD_DATA_KEYS.annualFee]) || 0;
     }
+  } else if (sortConfig.key === CARD_DATA_KEYS.nextFeeDate) {
+    // Only open cards with a date are sortable; others always sort last.
+    if (item.status !== "open" || !item.nextFeeDate) return null;
+    const time = new Date(item.nextFeeDate).getTime();
+    return Number.isNaN(time) ? null : time;
   }
   return item[sortConfig.key];
 };
@@ -53,6 +58,12 @@ export const useSortableData = (
     return [...data].sort((a, b) => {
       const a_value = getSortValue(a, sortConfig);
       const b_value = getSortValue(b, sortConfig);
+
+      // Items without a sort value stay at the bottom in either direction
+      if (a_value === null || b_value === null) {
+        if (a_value === b_value) return 0;
+        return a_value === null ? 1 : -1;
+      }
 
       if (a_value < b_value) {
         return sortConfig.direction === "ascending" ? -1 : 1;

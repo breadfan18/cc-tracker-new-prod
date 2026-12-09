@@ -1,7 +1,7 @@
 import { useState } from "react";
 import EmptyList from "../common/EmptyList";
 import Table from "react-bootstrap/Table";
-import { FaSort } from "react-icons/fa";
+import { FaSort, FaRegCalendarAlt } from "react-icons/fa";
 import { isCardData, useSortableData } from "../../hooks/sortData";
 import { formatDate, formatCurrency } from "../../helpers";
 import CardAddEditModal from "./CardAddEditModal";
@@ -102,7 +102,15 @@ export default function CardListTable({
           )}
           <th className="tableHeader">
             Annual Fee{" "}
-            <FaSort onClick={() => requestSort(CARD_DATA_KEYS.annualFee)} />
+            <FaSort
+              title="Sort by amount"
+              onClick={() => requestSort(CARD_DATA_KEYS.annualFee)}
+            />
+            <FaRegCalendarAlt
+              title="Sort by due date"
+              style={{ marginLeft: "6px", cursor: "pointer" }}
+              onClick={() => requestSort(CARD_DATA_KEYS.nextFeeDate)}
+            />
           </th>
           {windowWidth && windowWidth > 1380 && !showCompactTable && (
             <th className="tableHeader">Spend Req</th>
